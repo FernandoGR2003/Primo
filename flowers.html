@@ -9,7 +9,8 @@
     <title>Flores</title>
   </head>
   <body class="container">
-    <audio src="sound/musica.mp3" autoplay></audio>
+    <audio id="audioPlayer" src="sound/Mi amor.mp3" autoplay loop></audio>
+
     <div id="lyrics">
       
     </div>
@@ -326,6 +327,12 @@
         </div>
       </div>
     </div>
+    <script>
+        // Reproduce el audio si se dejó de reproducir entre las páginas
+        if (localStorage.getItem("audioPlaying") === "true") {
+            document.getElementById("audioPlayer").play();
+        }
+    </script>
 
     <script src="main.js"></script>
   </body>
